@@ -173,10 +173,19 @@ extern "C" {
 #define SCM_ENSURE_ALLOCATED(p)                                              \
     ((p) || (scm_fatal_error(SCM_ERRMSG_MEMORY_EXHAUSTED), 1))
 
-#if (SCM_USE_WARNING_SUPPRESSOR                                              \
-     && !SCM_SOFT_ASSERT && defined(NDEBUG))
+#if (SCM_USE_WARNING_SUPPRESSOR && !SCM_SOFT_ASSERT)
 #include <stdlib.h>
-#define SCM_NOTREACHED (abort())
+/*
+ * abort() is for suppressing -Wreturn-type of a function that ends with
+ * SCM_NOTREACHED:
+ *
+ *   - With NDEBUG: SCM_ASSERT() does nothing.
+ *   - Without NDEBUG: GCC with -fsanitize=address doesn't recognize that
+ *     assert() at the end of a function doesn't return when the function
+ *     has an address-taken local variable. It's caused by the use-after-scope
+ *     instrumentation. abort() isn't reached because the assertion fails.
+ */
+#define SCM_NOTREACHED (SCM_ASSERT(scm_false), abort())
 #else
 #define SCM_NOTREACHED SCM_ASSERT(scm_false)
 #endif

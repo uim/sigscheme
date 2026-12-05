@@ -74,6 +74,7 @@
 /src/functable-r5rs-load.c
 /src/functable-r5rs-macro.c
 /src/functable-r5rs-number-io.c
+/src/functable-r5rs-number-real.c
 /src/functable-r5rs-number.c
 /src/functable-r5rs-port.c
 /src/functable-r5rs-promise.c
@@ -84,6 +85,8 @@
 /src/functable-r5rs-syntax.c
 /src/functable-r5rs-vector.c
 /src/functable-r5rs-write.c
+/src/functable-r7rs-bytevector.c
+/src/functable-r7rs-library.c
 /src/functable-r7rs.c
 /src/functable-srfi1.c
 /src/functable-srfi2.c

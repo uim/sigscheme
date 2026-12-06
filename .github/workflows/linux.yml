@@ -162,7 +162,10 @@ jobs:
           - arch-linux
           - debian-13
           - debian-13-i386
-    runs-on: ubuntu-latest
+    # Docker 29.4.2 on ubuntu-26.04 blocks socketcall(2) that i386 glibc
+    # uses for all socket operations:
+    # https://github.com/actions/runner-images/issues/14790
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

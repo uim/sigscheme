@@ -161,6 +161,7 @@ jobs:
         image:
           - arch-linux
           - debian-13
+          - debian-13-i386
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

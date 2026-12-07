@@ -537,7 +537,7 @@ string_procedures: string_procedure
 string_procedure: string char
 reader: port
 writer: port raw_c_format
-load: port reader string
+load: port reader string sscm_extensions
 sscm_extensions: load
 eval_c_string: reader srfi6
 srfi0: load srfi55 legacy_macro srfi1 srfi23
@@ -550,7 +550,7 @@ srfi43: load quasiquote vector srfi8 srfi23 sscm_extensions
 srfi55: load sscm_extensions
 srfi60: int
 srfi64: load continuation hygienic_macro port reader srfi6 srfi9 srfi23 srfi34 srfi55
-srfi69: load int string string_procedure vector srfi9 srfi23
+srfi69: load int string string_procedure vector srfi9 srfi23 srfi55
 srfi95: load int internal_definitions
 srfi180: load int real char string string_procedure vector port internal_definitions srfi6 srfi34 sscm_extensions
 r6rs_named_chars: char

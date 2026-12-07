@@ -120,6 +120,11 @@ sscm_xfail_tests += test-srfi180.scm
 endif
 EXTRA_DIST += test-srfi180.scm
 
+if USE_SRFI69
+sscm_optional_tests += test-srfi69.scm
+endif
+EXTRA_DIST += test-srfi69.scm
+
 if USE_EUCCN
 sscm_optional_tests += test-enc-eucgeneric.scm
 else

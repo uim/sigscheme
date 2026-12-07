@@ -57,7 +57,17 @@
 ;; type, and on SRFI-23 for error reporting.  Otherwise, the implementation
 ;; is pure R5RS.
 
-(define *default-bound* (- (expt 2 29) 3))
+;; When the fixnum is narrow (28 bits on 32-bit platforms with
+;; storage-compact), (expt 2 29) or (* 257 hashvalue) in vector-hash can
+;; be larger than (greatest-fixnum). Use a smaller bound there so that
+;; hash functions never cause fixnum overflow.
+;; 258 = 257 + 1: (* 257 hashvalue) plus a hash value less than the bound.
+;; 39: (* 258 (- (expt 2 29) 3)) is a little larger than 2^37, so it fits
+;; in a fixnum only when (fixnum-width) is 39 or more.
+(define *default-bound*
+  (if (< (fixnum-width) 39)
+      (quotient (greatest-fixnum) 258)
+      (- (expt 2 29) 3)))
 
 (define (%string-hash s ch-conv bound)
   (let ((hash 31)

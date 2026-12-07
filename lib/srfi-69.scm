@@ -38,17 +38,6 @@
 
 (require-extension (srfi 9 23))
 
-(define inexact? (lambda (x) #f))
-(define real?    inexact?)
-
-(define expt
-  (lambda (x y)
-    (let rec ((res 1)
-              (cnt y))
-      (if (zero? cnt)
-          res
-          (rec (* res x) (- cnt 1))))))
-
 ;;
 ;; Main implementation
 ;;
@@ -92,13 +81,14 @@
 
 (define (hash obj . maybe-bound)
   (let ((bound (if (null? maybe-bound) *default-bound* (car maybe-bound))))
-    (cond ((integer? obj) (modulo obj bound))
+    (cond ((and (integer? obj) (exact? obj)) (modulo obj bound))
 	  ((string? obj) (string-hash obj bound))
 	  ((symbol? obj) (symbol-hash obj bound))
-	  ((real? obj) (modulo (+ (numerator obj) (denominator obj)) bound))
-	  ((number? obj)
-	   (modulo (+ (hash (real-part obj)) (* 3 (hash (imag-part obj))))
-		   bound))
+	  ;; Inexact real numbers. The external representation is used
+	  ;; because an inexact real number may not be converted to an
+	  ;; exact integer: It may be out of the fixnum range, an infinity
+	  ;; or a NaN.
+	  ((number? obj) (string-hash (number->string obj) bound))
 	  ((char? obj) (modulo (char->integer obj) bound))
 	  ((vector? obj) (vector-hash obj bound))
 	  ((pair? obj) (modulo (+ (hash (car obj)) (* 3 (hash (cdr obj))))

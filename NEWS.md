@@ -1,5 +1,51 @@
 # NEWS
 
+## 1.0.2 - 2026-12-07
+
+This release fixes SRFI-69 on 32-bit platforms.
+
+### Improvements
+
+  * `log` with the base 2 or 10 is more precise. For example,
+    `(log 1000 10)` returns `3.0` instead of `2.9999999999999996`.
+
+  * Suppressed a false positive of `-Wreturn-type` with GCC and
+    AddressSanitizer.
+
+### Fixes
+
+  * Fixed a bug that SRFI-69 can't be loaded on 32-bit platforms. It
+    failed with "fixnum overflow". `hash` for a vector also failed
+    with it.
+    * [GH-36](https://github.com/uim/sigscheme/pull/36)
+    * [Debian#1156510](https://bugs.debian.org/1156510)
+    * Patch by Kentaro Hayashi
+
+  * Fixed a bug that loading SRFI-69 overrode `inexact?`, `real?` and
+    `expt`. `inexact?` and `real?` always returned `#f` after it.
+
+  * Fixed a bug that `hash` of SRFI-69 doesn't work for an inexact
+    real number.
+
+  * Fixed a test failure on 32-bit platforms.
+
+  * Fixed failures with some features disabled. The following
+    features are enabled automatically when a feature that requires
+    them is enabled: SRFI-55 for SRFI-69 and SigScheme extensions for
+    `load`.
+
+### Thanks
+
+  * Kentaro Hayashi
+
+### Notes for packagers and system integrators
+
+  * uim 2.0.0 failed to build on 32-bit platforms because of the
+    SRFI-69 bug. This release fixes it.
+
+  * The ABI of libsscm is compatible with 1.0.1. The soname is
+    `libsscm.so.4`.
+
 ## 1.0.1 - 2026-11-22
 
 This release adds SRFI-64 (A Scheme API for test suites) and the

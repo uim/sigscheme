@@ -193,8 +193,10 @@
 (test-assert (not (> +nan.0 1)))
 (test-assert (< -inf.0 0 +inf.0))
 ;; Large integers are compared exactly.
-(test-assert (not (= 9007199254740993 9007199254740992.0)))
-(test-assert (< 9007199254740992.0 9007199254740993))
+(if (>= fixnum-bits 60)
+    (begin
+      (string-eval "(test-assert (not (= 9007199254740993 9007199254740992.0)))")
+      (string-eval "(test-assert (< 9007199254740992.0 9007199254740993))")))
 (test-error (< 1.5 'a))
 (test-end "comparison")
 
@@ -279,7 +281,8 @@
 (test-eqv 2.0 (exact->inexact 2))
 (test-eqv 2.5 (exact->inexact 2.5))
 (test-eqv -4 (inexact->exact -4.0))
-(test-eqv 10000000000 (inexact->exact 1e10))
+(if (>= fixnum-bits 60)
+    (string-eval "(test-eqv 10000000000 (inexact->exact 1e10))"))
 (test-eqv 3 (inexact->exact 3))
 (test-error (inexact->exact 1.5))
 (test-error (inexact->exact +inf.0))
@@ -325,7 +328,8 @@
 (test-begin "sqrt")
 (test-eqv 2 (sqrt 4))
 (test-eqv 0 (sqrt 0))
-(test-eqv 1000000 (sqrt 1000000000000))
+(if (>= fixnum-bits 60)
+    (string-eval "(test-eqv 1000000 (sqrt 1000000000000))"))
 (test-eqv 1.4142135623730951 (sqrt 2))
 (test-eqv 4.0 (sqrt 16.0))
 (test-eqv +inf.0 (sqrt +inf.0))

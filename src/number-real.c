@@ -160,6 +160,14 @@ scm_p_log(ScmObj z1, ScmObj args)
     d2 = scm_real_value(SCM_MANGLE(name), z2);
     if (d2 < 0.0)
         ERR_OBJ(ERRMSG_COMPLEX_NOT_SUPPORTED, z2);
+    /*
+     * log2() and log10() are more precise than log(d1) / log(d2). For
+     * example, log(1000.0) / log(10.0) is 2.9999999999999996.
+     */
+    if (d2 == 2.0)
+        return MAKE_REAL(log2(d1));
+    if (d2 == 10.0)
+        return MAKE_REAL(log10(d1));
     return MAKE_REAL(log(d1) / log(d2));
 }
 

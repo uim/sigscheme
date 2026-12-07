@@ -343,6 +343,7 @@
 (test-eqv -inf.0 (log 0))
 (test-eqv 2.0 (log 100 10))
 (test-eqv 3.0 (log 8 2))
+(test-eqv 3.0 (log 1000 10))
 (test-error (log -1))
 (test-error (log 1 -2))
 (test-argcheck-error (log 1 2 3))
